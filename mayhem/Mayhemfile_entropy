@@ -1,0 +1,9 @@
+# Preserves the legacy `entropy` Mayhem target. The old integration ran the `entropy` CLI tool on an
+# input file (`/entropy @@`); this is a coverage-guided libFuzzer harness over the identical code
+# path (MaropuGapReader + EntropyRecorder). libfuzzer: true is mandatory (else 0 workers).
+project: savantenvs/FastPFor
+target: entropy
+
+cmds:
+  - cmd: /mayhem/fuzz_entropy
+    libfuzzer: true
