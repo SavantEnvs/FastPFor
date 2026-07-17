@@ -1,0 +1,9 @@
+# libFuzzer target: /mayhem/fuzz_fastpfor is compiled with -fsanitize=fuzzer. `libfuzzer: true`
+# tells Mayhem to drive it as a libFuzzer harness (the engine delivers inputs) — without it Mayhem
+# starts 0 workers and the run dies.
+project: savantenvs/FastPFor
+target: fuzz_fastpfor
+
+cmds:
+  - cmd: /mayhem/fuzz_fastpfor
+    libfuzzer: true
